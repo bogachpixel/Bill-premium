@@ -6,3 +6,9 @@ id = "yWXkhQppIzHZQpjQmjiV8"
 uri = "file://sounds/notification.mp3"
 type = "audio"
 title = "Звук уведомления (чайм)"
+
+[[outputs]]
+id = "tDKtYdQyPCoqKQwnH1WVx"
+uri = "file://sounds/drop.mp3"
+type = "audio"
+title = "КАААП — капля в бочку"
