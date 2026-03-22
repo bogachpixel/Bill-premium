@@ -56,6 +56,22 @@ const css = `
     50%       { opacity: 0.14; transform: translate(-50%,-50%) scale(0.9); }
   }
 
+  @keyframes neonBadgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 6px #00ffe0, 0 0 14px rgba(0,255,224,0.5); }
+    50%       { transform: scale(1.07); box-shadow: 0 0 10px #00ffe0, 0 0 24px rgba(0,255,224,0.7); }
+  }
+
+  @keyframes neonStripe {
+    0%   { transform: translate(-50%,-50%) scale(0.08); opacity: 0.9; }
+    80%  { opacity: 0.2; }
+    100% { transform: translate(-50%,-50%) scale(1.05); opacity: 0; }
+  }
+
+  @keyframes neonCalm {
+    0%, 100% { opacity: 0.08; transform: translate(-50%,-50%) scale(0.5); box-shadow: 0 0 6px #00ffe0; }
+    50%       { opacity: 0.2; transform: translate(-50%,-50%) scale(0.88); box-shadow: 0 0 12px #00ffe0; }
+  }
+
   @keyframes blob1 {
     0%, 100% { transform: translate(0,0) scale(1); }
     33%       { transform: translate(20px, -15px) scale(1.08); }
@@ -371,17 +387,143 @@ const css = `
     line-height: 1;
     letter-spacing: -0.02em;
   }
+
+  /* ── DARK NEON ── */
+  .neon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .neon-btn {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    overflow: hidden;
+    cursor: pointer;
+
+    background: radial-gradient(circle at 35% 35%, #1a1f2e, #0a0d14);
+    border: 1.5px solid rgba(0, 255, 224, 0.35);
+    box-shadow:
+      0 0 0 1px rgba(0,255,224,0.08),
+      0 0 20px rgba(0,255,224,0.15),
+      0 8px 32px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(0,255,224,0.12);
+
+    transition: box-shadow 0.3s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .neon-btn:hover {
+    box-shadow:
+      0 0 0 1px rgba(0,255,224,0.15),
+      0 0 28px rgba(0,255,224,0.28),
+      0 10px 36px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(0,255,224,0.18);
+    border-color: rgba(0,255,224,0.55);
+  }
+
+  .neon-btn:active {
+    transform: scale(0.96);
+    box-shadow:
+      0 0 14px rgba(0,255,224,0.35),
+      0 4px 16px rgba(0,0,0,0.4),
+      inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .neon-stripe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1.5px solid rgba(0, 255, 224, 0.7);
+    box-shadow: 0 0 6px rgba(0,255,224,0.4);
+    transform: translate(-50%, -50%) scale(0.08);
+    animation: neonStripe 3.2s cubic-bezier(0.15, 0.5, 0.4, 1) infinite;
+    pointer-events: none;
+  }
+
+  .neon-stripe:nth-child(2) {
+    border-color: rgba(0,200,255,0.5);
+    box-shadow: 0 0 5px rgba(0,200,255,0.3);
+    border-width: 1px;
+    animation-delay: 1.07s;
+  }
+
+  .neon-stripe:nth-child(3) {
+    border-color: rgba(160,80,255,0.4);
+    box-shadow: 0 0 4px rgba(160,80,255,0.25);
+    border-width: 1px;
+    animation-delay: 2.13s;
+  }
+
+  .neon-calm {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,255,224,0.2);
+    background: transparent;
+    animation: neonCalm 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .neon-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: #0a0d14;
+    border: 1.5px solid #00ffe0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    z-index: 10;
+    animation: badgePop 0.38s cubic-bezier(0.34,1.56,0.64,1) forwards,
+               neonBadgePulse 2.2s ease-in-out 0.4s infinite;
+  }
+
+  .neon-badge-num {
+    color: #00ffe0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 6px #00ffe0;
+  }
 `;
 
-function BellSvg({ active, variant = "neu" }: { active: boolean; variant?: "neu" | "glass" }) {
+function BellSvg({ active, variant = "neu" }: { active: boolean; variant?: "neu" | "glass" | "neon" }) {
   const color = variant === "glass"
     ? active ? "rgba(200,170,255,0.95)" : "rgba(200,190,230,0.45)"
+    : variant === "neon"
+    ? active ? "#00ffe0" : "rgba(0,255,224,0.2)"
     : active ? "#8b6f47" : "#c5bfba";
 
   const glow = active
     ? variant === "glass"
       ? "drop-shadow(0 2px 8px rgba(160,100,255,0.5))"
+      : variant === "neon"
+      ? "drop-shadow(0 0 8px #00ffe0) drop-shadow(0 0 16px rgba(0,255,224,0.6))"
       : "drop-shadow(0 2px 6px rgba(139,111,71,0.3))"
+    : variant === "neon"
+    ? "drop-shadow(0 0 3px rgba(0,255,224,0.15))"
     : "none";
 
   return (
@@ -407,7 +549,7 @@ function BellSvg({ active, variant = "neu" }: { active: boolean; variant?: "neu"
   );
 }
 
-function Bell({ variant = "neu" }: { variant?: "neu" | "glass" }) {
+function Bell({ variant = "neu" }: { variant?: "neu" | "glass" | "neon" }) {
   const [count, setCount] = useState(5);
   const [shaking, setShaking] = useState(false);
   const [badgeKey, setBadgeKey] = useState(0);
@@ -436,12 +578,12 @@ function Bell({ variant = "neu" }: { variant?: "neu" | "glass" }) {
     }
   };
 
-  const wrapClass   = variant === "glass" ? "glass-wrap"   : "bell-wrap";
-  const btnClass    = variant === "glass" ? "glass-btn"    : "bell-btn";
-  const stripeClass = variant === "glass" ? "glass-stripe" : "stripe";
-  const calmClass   = variant === "glass" ? "glass-calm"   : "calm-ring";
-  const badgeClass  = variant === "glass" ? "glass-badge"  : "badge";
-  const numClass    = variant === "glass" ? "glass-badge-num" : "badge-num";
+  const wrapClass   = variant === "glass" ? "glass-wrap"      : variant === "neon" ? "neon-wrap"   : "bell-wrap";
+  const btnClass    = variant === "glass" ? "glass-btn"       : variant === "neon" ? "neon-btn"    : "bell-btn";
+  const stripeClass = variant === "glass" ? "glass-stripe"    : variant === "neon" ? "neon-stripe" : "stripe";
+  const calmClass   = variant === "glass" ? "glass-calm"      : variant === "neon" ? "neon-calm"   : "calm-ring";
+  const badgeClass  = variant === "glass" ? "glass-badge"     : variant === "neon" ? "neon-badge"  : "badge";
+  const numClass    = variant === "glass" ? "glass-badge-num" : variant === "neon" ? "neon-badge-num" : "badge-num";
 
   return (
     <div className={wrapClass} onClick={handleClick}>
@@ -482,6 +624,7 @@ export default function App() {
         <div className="blob blob-3" />
         <Bell variant="neu" />
         <Bell variant="glass" />
+        <Bell variant="neon" />
       </div>
     </>
   );
