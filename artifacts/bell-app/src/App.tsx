@@ -29,9 +29,9 @@ const css = `
     100% { transform: translate(-50%,-50%) scale(1.05); opacity: 0; }
   }
 
-  @keyframes clayStripe {
-    0%   { transform: translate(-50%,-50%) scale(0.08); opacity: 0.75; }
-    80%  { opacity: 0.18; }
+  @keyframes glassStripe {
+    0%   { transform: translate(-50%,-50%) scale(0.08); opacity: 0.8; }
+    80%  { opacity: 0.2; }
     100% { transform: translate(-50%,-50%) scale(1.05); opacity: 0; }
   }
 
@@ -46,14 +46,26 @@ const css = `
     50%       { transform: scale(1.05); box-shadow: 0 0 0 4px rgba(161,131,95,0); }
   }
 
-  @keyframes clayBadgePulse {
-    0%, 100% { transform: scale(1); }
-    50%       { transform: scale(1.08); }
+  @keyframes glassBadgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 0px #7a3fcf, 0 6px 14px rgba(120,60,200,0.35); }
+    50%       { transform: scale(1.06); box-shadow: 0 4px 0px #7a3fcf, 0 8px 18px rgba(120,60,200,0.45); }
   }
 
   @keyframes calmBreath {
     0%, 100% { opacity: 0.06; transform: translate(-50%,-50%) scale(0.5); }
     50%       { opacity: 0.14; transform: translate(-50%,-50%) scale(0.9); }
+  }
+
+  @keyframes blob1 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33%       { transform: translate(20px, -15px) scale(1.08); }
+    66%       { transform: translate(-10px, 10px) scale(0.96); }
+  }
+
+  @keyframes blob2 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33%       { transform: translate(-18px, 12px) scale(1.05); }
+    66%       { transform: translate(14px, -8px) scale(0.98); }
   }
 
   @keyframes fadeIn {
@@ -71,15 +83,54 @@ const css = `
     animation: fadeIn 0.5s ease;
     flex-wrap: wrap;
     padding: 40px;
+    position: relative;
+    overflow: hidden;
   }
 
-  /* ── GLASS NEUMORPHISM ── */
+  /* Coloured blobs behind glassmorphism panel */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .blob-1 {
+    width: 260px;
+    height: 260px;
+    background: rgba(160, 100, 230, 0.22);
+    top: 20%;
+    right: 28%;
+    animation: blob1 9s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 200px;
+    height: 200px;
+    background: rgba(80, 160, 240, 0.2);
+    bottom: 25%;
+    right: 22%;
+    animation: blob2 11s ease-in-out infinite;
+  }
+
+  .blob-3 {
+    width: 180px;
+    height: 180px;
+    background: rgba(240, 120, 160, 0.16);
+    top: 30%;
+    right: 18%;
+    animation: blob1 13s ease-in-out infinite reverse;
+  }
+
+  /* ── GLASS NEUMORPHISM (unchanged) ── */
   .bell-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    z-index: 1;
   }
 
   .bell-btn {
@@ -202,16 +253,17 @@ const css = `
     letter-spacing: -0.02em;
   }
 
-  /* ── CLAYMORPHISM ── */
-  .clay-wrap {
+  /* ── GLASSMORPHISM ── */
+  .glass-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    z-index: 1;
   }
 
-  .clay-btn {
+  .glass-btn {
     position: relative;
     width: 100px;
     height: 100px;
@@ -221,42 +273,38 @@ const css = `
     overflow: hidden;
     cursor: pointer;
 
-    /* Clay base: warm peach/cream */
-    background: linear-gradient(160deg, #f9efe4 0%, #f0d9c0 100%);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
 
-    /* Clay 3D effect: thick bottom shadow + inner top highlight */
+    border: 1px solid rgba(255, 255, 255, 0.45);
     box-shadow:
-      0 8px 0px #c9a07a,
-      0 12px 20px rgba(160, 100, 50, 0.28),
-      inset 0 3px 6px rgba(255, 255, 255, 0.85),
-      inset 0 -2px 4px rgba(180, 120, 60, 0.18);
+      0 8px 32px rgba(80, 40, 160, 0.18),
+      0 2px 8px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(120, 80, 200, 0.08);
 
-    border: 2.5px solid rgba(255, 255, 255, 0.6);
-    transition: box-shadow 0.18s, transform 0.15s;
+    transition: box-shadow 0.3s, transform 0.15s, background 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .clay-btn:hover {
+  .glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
     box-shadow:
-      0 10px 0px #c9a07a,
-      0 16px 24px rgba(160, 100, 50, 0.32),
-      inset 0 3px 6px rgba(255, 255, 255, 0.88),
-      inset 0 -2px 4px rgba(180, 120, 60, 0.18);
-    transform: translateY(-2px);
+      0 12px 40px rgba(80, 40, 160, 0.24),
+      0 4px 12px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(120, 80, 200, 0.1);
   }
 
-  .clay-btn:active {
-    transform: translateY(5px);
-    box-shadow:
-      0 3px 0px #c9a07a,
-      0 6px 10px rgba(160, 100, 50, 0.22),
-      inset 0 2px 4px rgba(255, 255, 255, 0.75),
-      inset 0 -1px 3px rgba(180, 120, 60, 0.15);
+  .glass-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.1);
   }
 
-  .clay-stripe {
+  .glass-stripe {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -264,79 +312,78 @@ const css = `
     height: 96px;
     border-radius: 50%;
     background: transparent;
-    border: 3px solid rgba(185, 120, 60, 0.38);
+    border: 2px solid rgba(180, 140, 255, 0.55);
     transform: translate(-50%, -50%) scale(0.08);
-    animation: clayStripe 3.2s cubic-bezier(0.15, 0.5, 0.4, 1) infinite;
+    animation: glassStripe 3.2s cubic-bezier(0.15, 0.5, 0.4, 1) infinite;
     pointer-events: none;
   }
 
-  .clay-stripe:nth-child(2) {
-    border-color: rgba(185, 120, 60, 0.24);
-    border-width: 2px;
+  .glass-stripe:nth-child(2) {
+    border-color: rgba(140, 180, 255, 0.4);
+    border-width: 1.5px;
     animation-delay: 1.07s;
   }
 
-  .clay-stripe:nth-child(3) {
-    border-color: rgba(185, 120, 60, 0.14);
-    border-width: 1.5px;
+  .glass-stripe:nth-child(3) {
+    border-color: rgba(200, 140, 255, 0.25);
+    border-width: 1px;
     animation-delay: 2.13s;
   }
 
-  .clay-calm {
+  .glass-calm {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 65px;
-    height: 65px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
-    border: 2px solid rgba(180, 140, 90, 0.2);
+    border: 1px solid rgba(180, 160, 230, 0.3);
     background: transparent;
     animation: calmBreath 4s ease-in-out infinite;
     pointer-events: none;
   }
 
-  .clay-badge {
+  .glass-badge {
     position: absolute;
-    top: 2px;
-    right: 2px;
-    min-width: 24px;
-    height: 24px;
-    border-radius: 12px;
-    /* Clay badge: puffy orange-brown */
-    background: linear-gradient(160deg, #e8956a 0%, #c96a38 100%);
-    box-shadow:
-      0 4px 0px #8b3d14,
-      0 6px 12px rgba(139,61,20,0.35),
-      inset 0 2px 4px rgba(255,200,160,0.6);
-    border: 2.5px solid rgba(255,255,255,0.7);
+    top: 4px;
+    right: 4px;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: rgba(140, 80, 220, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(200, 170, 255, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 5px;
     z-index: 10;
+    box-shadow: 0 2px 12px rgba(120, 60, 200, 0.4);
     animation: badgePop 0.38s cubic-bezier(0.34,1.56,0.64,1) forwards,
-               clayBadgePulse 2.2s ease-in-out 0.4s infinite;
+               glassBadgePulse 2.2s ease-in-out 0.4s infinite;
   }
 
-  .clay-badge-num {
+  .glass-badge-num {
     color: #fff;
     font-size: 11px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.02em;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
   }
 `;
 
-function BellSvg({ active, clay = false }: { active: boolean; clay?: boolean }) {
-  const color = clay
-    ? active ? "#8b5530" : "#d4b898"
+function BellSvg({ active, variant = "neu" }: { active: boolean; variant?: "neu" | "glass" }) {
+  const color = variant === "glass"
+    ? active ? "rgba(200,170,255,0.95)" : "rgba(200,190,230,0.45)"
     : active ? "#8b6f47" : "#c5bfba";
+
   const glow = active
-    ? clay
-      ? "drop-shadow(0 2px 5px rgba(139,85,48,0.35))"
+    ? variant === "glass"
+      ? "drop-shadow(0 2px 8px rgba(160,100,255,0.5))"
       : "drop-shadow(0 2px 6px rgba(139,111,71,0.3))"
     : "none";
+
   return (
     <svg
       width="40"
@@ -360,7 +407,7 @@ function BellSvg({ active, clay = false }: { active: boolean; clay?: boolean }) 
   );
 }
 
-function Bell({ clay = false }: { clay?: boolean }) {
+function Bell({ variant = "neu" }: { variant?: "neu" | "glass" }) {
   const [count, setCount] = useState(5);
   const [shaking, setShaking] = useState(false);
   const [badgeKey, setBadgeKey] = useState(0);
@@ -389,57 +436,36 @@ function Bell({ clay = false }: { clay?: boolean }) {
     }
   };
 
-  if (clay) {
-    return (
-      <div className="clay-wrap" onClick={handleClick}>
-        <button className="clay-btn" aria-label="Уведомления">
-          {count > 0 ? (
-            <>
-              <div className="clay-stripe" />
-              <div className="clay-stripe" />
-              <div className="clay-stripe" />
-            </>
-          ) : (
-            <div className="clay-calm" />
-          )}
-          <div
-            className={`bell-icon${shaking ? " shaking" : ""}`}
-            onAnimationEnd={() => setShaking(false)}
-          >
-            <BellSvg active={count > 0} clay />
-          </div>
-        </button>
-        {count > 0 && (
-          <div className="clay-badge" key={badgeKey}>
-            <span className="clay-badge-num">{count > 99 ? "99+" : count}</span>
-          </div>
-        )}
-      </div>
-    );
-  }
+  const wrapClass   = variant === "glass" ? "glass-wrap"   : "bell-wrap";
+  const btnClass    = variant === "glass" ? "glass-btn"    : "bell-btn";
+  const stripeClass = variant === "glass" ? "glass-stripe" : "stripe";
+  const calmClass   = variant === "glass" ? "glass-calm"   : "calm-ring";
+  const badgeClass  = variant === "glass" ? "glass-badge"  : "badge";
+  const numClass    = variant === "glass" ? "glass-badge-num" : "badge-num";
 
   return (
-    <div className="bell-wrap" onClick={handleClick}>
-      <button className="bell-btn" aria-label="Уведомления">
+    <div className={wrapClass} onClick={handleClick}>
+      <button className={btnClass} aria-label="Уведомления">
         {count > 0 ? (
           <>
-            <div className="stripe" />
-            <div className="stripe" />
-            <div className="stripe" />
+            <div className={stripeClass} />
+            <div className={stripeClass} />
+            <div className={stripeClass} />
           </>
         ) : (
-          <div className="calm-ring" />
+          <div className={calmClass} />
         )}
         <div
           className={`bell-icon${shaking ? " shaking" : ""}`}
           onAnimationEnd={() => setShaking(false)}
         >
-          <BellSvg active={count > 0} />
+          <BellSvg active={count > 0} variant={variant} />
         </div>
       </button>
+
       {count > 0 && (
-        <div className="badge" key={badgeKey}>
-          <span className="badge-num">{count > 99 ? "99+" : count}</span>
+        <div className={badgeClass} key={badgeKey}>
+          <span className={numClass}>{count > 99 ? "99+" : count}</span>
         </div>
       )}
     </div>
@@ -451,8 +477,11 @@ export default function App() {
     <>
       <style>{css}</style>
       <div className="page">
-        <Bell />
-        <Bell clay />
+        <div className="blob blob-1" />
+        <div className="blob blob-2" />
+        <div className="blob blob-3" />
+        <Bell variant="neu" />
+        <Bell variant="glass" />
       </div>
     </>
   );
