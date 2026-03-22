@@ -103,12 +103,13 @@ const css = `
   }
 
   .bell-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
     box-shadow:
-      4px 4px 12px rgba(160, 120, 70, 0.14),
-      -2px -2px 8px rgba(255, 252, 244, 0.85),
-      inset 2px 2px 7px rgba(140, 100, 55, 0.1),
-      inset -2px -2px 6px rgba(255, 252, 244, 0.75);
+      3px 3px 8px rgba(160, 120, 70, 0.1),
+      -2px -2px 6px rgba(255, 252, 244, 0.7),
+      inset 5px 5px 14px rgba(140, 100, 55, 0.18),
+      inset -4px -4px 10px rgba(255, 252, 244, 0.82);
+    background: linear-gradient(145deg, #ece0ce 0%, #f8f0e4 100%);
   }
 
   .stripe {
