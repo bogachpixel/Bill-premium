@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Bell Notification"
+version = "1.0.0"
+id = "artifacts/bell-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24097
+
+[services.development]
+run = "pnpm --filter @workspace/bell-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bell-app", "run", "build" ]
+publicDir = "artifacts/bell-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24097"
+BASE_PATH = "/"
