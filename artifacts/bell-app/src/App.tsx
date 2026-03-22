@@ -88,7 +88,7 @@ const css = `
       inset 0 -1px 0 rgba(140, 100, 55, 0.07);
 
     border: 1px solid rgba(220, 195, 160, 0.55);
-    transition: box-shadow 0.3s, transform 0.15s;
+    transition: box-shadow 0.45s ease, background 0.45s ease, transform 0.15s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -100,6 +100,15 @@ const css = `
       -8px -8px 22px rgba(255, 252, 244, 1),
       inset 0 1.5px 0 rgba(255, 252, 244, 0.95),
       inset 0 -1px 0 rgba(140, 100, 55, 0.08);
+  }
+
+  .bell-btn--calm {
+    background: linear-gradient(145deg, #ede1cf 0%, #f7efe3 100%);
+    box-shadow:
+      6px 6px 16px rgba(160, 120, 70, 0.14),
+      -4px -4px 12px rgba(255, 252, 244, 0.88),
+      inset 4px 4px 10px rgba(140, 100, 55, 0.13),
+      inset -3px -3px 8px rgba(255, 252, 244, 0.78);
   }
 
   .bell-btn:active {
@@ -249,7 +258,7 @@ function Bell() {
 
   return (
     <div className="bell-wrap" onClick={handleClick}>
-      <button className="bell-btn" aria-label="Уведомления">
+      <button className={`bell-btn${count === 0 ? " bell-btn--calm" : ""}`} aria-label="Уведомления">
         {count > 0 ? (
           <>
             <div className="stripe" />
